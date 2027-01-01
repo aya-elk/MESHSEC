@@ -1,0 +1,8 @@
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal
+  meshConfig:
+    accessLogFile: /dev/stdout
+    accessLogFormat: |
+      path=%REQ(:PATH)% code=%RESPONSE_CODE% tls=%DOWNSTREAM_TLS_VERSION% client=%DOWNSTREAM_PEER_URI_SAN% serveur=%DOWNSTREAM_LOCAL_URI_SAN%

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.log
+.kube/
+.minikube/
+/kubectl
+/minikube-linux-amd64
+/istio-1.32.2/
+istio-*.tar.gz

@@ -1,0 +1,11 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: catalogue-strict
+  namespace: boutique
+spec:
+  selector:
+    matchLabels:
+      app: catalogue
+  mtls:
+    mode: STRICT

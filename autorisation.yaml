@@ -1,0 +1,19 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: commandes-seulement
+  namespace: boutique
+spec:
+  selector:
+    matchLabels:
+      app: catalogue
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - "cluster.local/ns/boutique/sa/commandes"
+    to:
+    - operation:
+        methods: ["GET"]
+        paths: ["/produit"]

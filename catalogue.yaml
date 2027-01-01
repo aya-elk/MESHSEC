@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue
+  namespace: boutique
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalogue
+  template:
+    metadata:
+      labels:
+        app: catalogue
+    spec:
+      serviceAccountName: catalogue
+      containers:
+      - name: api
+        image: python:3.12-alpine
+        command: ["python", "/app/api.py"]
+        env:
+        - name: ROLE
+          value: catalogue
+        ports:
+        - containerPort: 8080
+        volumeMounts:
+        - name: code
+          mountPath: /app
+          readOnly: true
+      volumes:
+      - name: code
+        configMap:
+          name: code-api
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogue
+  namespace: boutique
+spec:
+  selector:
+    app: catalogue
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
